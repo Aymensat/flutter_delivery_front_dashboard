@@ -1,13 +1,23 @@
-your end goal is tyring to do complete & functional flutter app for Dashboard/admin for food delivery app tailored for tunisia ( but the ui and buttons can be in English ), u add content to GEMINI.MD as it serves as ur memory to tell ur futur self about things to keep in mind like summery of functinalities so far , or anything u see worth noting for futur sesions
+# Project Goal
+Our goal is to build a complete and functional Flutter dashboard/admin app for a food delivery service tailored for Tunisia. The UI and buttons can be in English.
 
-most files u need are under lib folder
+# Current State & Key Files
+- **OpenAPI Specification:** The source of truth for the backend API is `lib/openapi-v4.yaml`. This file is up-to-date.
+- **Main Application Logic:** `lib/main.dart`
+- **API Service:** `lib/api/api_service.dart` handles all communication with the backend.
+- **Models:** All data models are in the `lib/models/` directory.
+- **Screens:** UI screens are located in the `lib/screens/` directory.
 
-u can refer to Open API Spec file found under lib folder , it is not 100% acuurate but good enough , we will troubleshoot as we go and test with the backend
+# Development Guidelines
+- This `GEMINI.md` file serves as my memory. I will add to it as we build new features.
+- Most files I need are under the `lib` folder.
+- I will refer to `lib/openapi-v4.yaml` for the API specification.
+- I will use extensive `debugPrint` logging to help with debugging.
+- I will run `flutter analyze` frequently to catch compile-time errors early.
+- You can help with runtime testing and provide feedback from backend logs (Express.js/MongoDB) and Postman tests.
+- We are developing for an emulator, so the base API URL is `http://10.0.2.2:3000/api`. My IDE is VS Code.
+- Backend files are available under `lib/backend_preview` for reference if runtime issues occur.
+- If I have any questions, doubts, or confusion, I will let you know.
 
-which us brings me to ask u , to keep extentive logging ( debugprint) to know the exactly cause of some issue and not waste a lot of time debugging
-
-whenever u feel like running flutter analyse . , u defnitly can and i encourage u to do it , that way we can spot compile time errors faster and solve them ( if u encounter errors in flutter analyse pls solve critical ones first only then we can move to less critical ones , also i can test for u if u want runtime functionalities and possible errors and i can tell u about backend logs ( like 200 ok or 404 not found + i can do backend ( express js) test via postman and DB ( mongo db) inspection ))
-
-we are developping on emulator so use 'http://10.0.2.2:3000/api' and my go IDE is vs code
-
-if u have anyy questions/doubt/confusion please let me know
+# Next Steps
+The next logical step is to start implementing the new features and screens based on the updated `openapi-v4.yaml`. This includes creating screens for Analytics, Feedback, Route Optimization, and more.

@@ -33,14 +33,14 @@ class ApiService {
     }
   }
 
-  Future<DashboardStats?> getDashboardStats() async {
+  Future<DashboardStats?> getDashboardStats(String userId) async {
     final token = await _authService.getToken();
     if (token == null) {
       return null;
     }
 
     final response = await http.get(
-      Uri.parse('$_baseUrl/delivery/stats'),
+      Uri.parse('$_baseUrl/deliveries/stats?userId=$userId'),
       headers: {
         'Content-Type': 'application/json',
         'Authorization': 'Bearer $token',
@@ -83,7 +83,7 @@ class ApiService {
     }
 
     final response = await http.get(
-      Uri.parse('$_baseUrl/delivery'),
+      Uri.parse('$_baseUrl/deliveries'),
       headers: {
         'Content-Type': 'application/json',
         'Authorization': 'Bearer $token',
@@ -127,7 +127,7 @@ class ApiService {
     }
 
     final response = await http.get(
-      Uri.parse('$_baseUrl/food'),
+      Uri.parse('$_baseUrl/foods'),
       headers: {
         'Content-Type': 'application/json',
         'Authorization': 'Bearer $token',

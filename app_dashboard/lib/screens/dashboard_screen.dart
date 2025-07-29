@@ -28,11 +28,13 @@ class _DashboardScreenState extends State<DashboardScreen> {
 
   Future<void> _loadData() async {
     final user = await _apiService.getMe();
-    final stats = await _apiService.getDashboardStats();
-    setState(() {
-      _user = user;
-      _stats = stats;
-    });
+    if (user != null) {
+      final stats = await _apiService.getDashboardStats(user.id);
+      setState(() {
+        _user = user;
+        _stats = stats;
+      });
+    }
   }
 
   @override
