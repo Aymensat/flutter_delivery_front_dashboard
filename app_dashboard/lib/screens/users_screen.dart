@@ -1,6 +1,7 @@
 
 import 'package:app_dashboard/api/api_service.dart';
 import 'package:app_dashboard/models/user.dart';
+
 import 'package:flutter/material.dart';
 
 class UsersScreen extends StatefulWidget {
@@ -23,6 +24,7 @@ class _UsersScreenState extends State<UsersScreen> {
 
   Future<void> _loadUsers() async {
     final users = await _apiService.getUsers();
+    debugPrint('Users loaded: ${users?.length}');
     setState(() {
       _users = users ?? [];
       _isLoading = false;
@@ -41,18 +43,19 @@ class _UsersScreenState extends State<UsersScreen> {
               itemCount: _users.length,
               itemBuilder: (context, index) {
                 final user = _users[index];
+                debugPrint('Building user: ${user.name}');
                 return ListTile(
                   leading: CircleAvatar(
-                    backgroundImage: user.image != null
-                        ? NetworkImage(user.image!)
+                    backgroundImage: user.image != null && user.image!.isNotEmpty
+                        ? NetworkImage('http://10.0.2.2:3000${user.image!}')
                         : null,
-                    child: user.image == null
+                    child: user.image == null || user.image!.isEmpty
                         ? const Icon(Icons.person)
                         : null,
                   ),
-                  title: Text(user.name),
-                  subtitle: Text(user.email),
-                  trailing: Text(user.role),
+                  title: Text(user.name ?? 'No Name'),
+                  subtitle: Text(user.email ?? 'No Email'),
+                  trailing: Text(user.role ?? 'No Role'),
                 );
               },
             ),

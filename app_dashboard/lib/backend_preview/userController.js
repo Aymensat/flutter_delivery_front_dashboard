@@ -8,53 +8,7 @@ import User from "../models/User.js";
 export const getAllUsers = async (req, res) => {
   try {
     const users = await User.find().select("-password");
-
-    // Add address field using reverse geocoding if available
-    const reverseGeocode = async (lat, lon) => {
-      try {
-        const url = `https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lon}`;
-        const response = await fetch(url, {
-          headers: { "User-Agent": "pfe-update-backend/1.0" },
-        });
-        if (!response.ok) return null;
-        const data = await response.json();
-        return data.display_name || null;
-      } catch (err) {
-        return null;
-      }
-    };
-
-    // Add address information if location data is available
-    const usersWithAddress = await Promise.all(
-      users.map(async (user) => {
-        let address = null;
-        if (
-          user.location &&
-          user.location.latitude &&
-          user.location.longitude
-        ) {
-          address = await reverseGeocode(
-            user.location.latitude,
-            user.location.longitude
-          );
-        }
-
-        // Convert Mongoose document to plain object and add address
-        const userObj = user.toObject();
-        userObj.address = address;
-        // Ensure image path is in the correct format
-        if (userObj.image && !userObj.image.startsWith("/")) {
-          userObj.image = `/uploads/${userObj.image.replace(
-            /^uploads[\\/]/,
-            ""
-          )}`;
-        }
-
-        return userObj;
-      })
-    );
-
-    res.status(200).json(usersWithAddress);
+    res.status(200).json(users);
   } catch (error) {
     console.error("Error getting users:", error);
     res.status(500).json({ message: "Failed to get users" });

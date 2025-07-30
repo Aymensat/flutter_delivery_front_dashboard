@@ -1,4 +1,5 @@
 import 'package:app_dashboard/auth/auth_service.dart';
+import 'package:app_dashboard/screens/analytics_screen.dart';
 import 'package:app_dashboard/screens/dashboard_screen.dart';
 import 'package:app_dashboard/screens/login_screen.dart';
 import 'package:flutter/material.dart';
@@ -39,6 +40,9 @@ class _MyAppState extends State<MyApp> {
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
       ),
       home: _isLoggedIn ? const DashboardScreen() : const LoginScreen(),
+      routes: {
+        '/analytics': (context) => const AnalyticsScreen(),
+      },
     );
   }
 }

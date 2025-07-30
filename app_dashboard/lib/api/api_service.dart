@@ -1,16 +1,38 @@
-
 import 'dart:convert';
 import 'package:app_dashboard/auth/auth_service.dart';
+import 'package:app_dashboard/models/analytics.dart';
 import 'package:app_dashboard/models/dashboard_stats.dart';
 import 'package:app_dashboard/models/delivery.dart';
 import 'package:app_dashboard/models/food.dart';
 import 'package:app_dashboard/models/restaurant.dart';
 import 'package:app_dashboard/models/user.dart';
+import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 
 class ApiService {
   final String _baseUrl = 'http://10.0.2.2:3000/api';
   final AuthService _authService = AuthService();
+
+  Future<Analytics> fetchAnalytics() async {
+    final token = await _authService.getToken();
+    if (token == null) {
+      throw Exception('No token found');
+    }
+
+    final response = await http.get(
+      Uri.parse('$_baseUrl/analytics'),
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': 'Bearer $token',
+      },
+    );
+
+    if (response.statusCode == 200) {
+      return Analytics.fromJson(jsonDecode(response.body));
+    } else {
+      throw Exception('Failed to load analytics');
+    }
+  }
 
   Future<User?> getMe() async {
     final token = await _authService.getToken();
@@ -33,14 +55,14 @@ class ApiService {
     }
   }
 
-  Future<DashboardStats?> getDashboardStats(String userId) async {
+  Future<DashboardStats?> getDashboardStats() async {
     final token = await _authService.getToken();
     if (token == null) {
       return null;
     }
 
     final response = await http.get(
-      Uri.parse('$_baseUrl/deliveries/stats?userId=$userId'),
+      Uri.parse('$_baseUrl/analytics'),
       headers: {
         'Content-Type': 'application/json',
         'Authorization': 'Bearer $token',
@@ -69,6 +91,7 @@ class ApiService {
     );
 
     if (response.statusCode == 200) {
+      debugPrint('Users response: ${response.body}');
       final List<dynamic> data = jsonDecode(response.body);
       return data.map((json) => User.fromJson(json)).toList();
     } else {
@@ -142,3 +165,4 @@ class ApiService {
     }
   }
 }
+

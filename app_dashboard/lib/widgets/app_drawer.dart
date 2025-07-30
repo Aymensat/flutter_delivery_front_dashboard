@@ -1,5 +1,6 @@
 
 import 'package:app_dashboard/auth/auth_service.dart';
+import 'package:app_dashboard/screens/analytics_screen.dart';
 import 'package:app_dashboard/screens/deliveries_screen.dart';
 import 'package:app_dashboard/screens/foods_screen.dart';
 import 'package:app_dashboard/screens/login_screen.dart';
@@ -35,6 +36,18 @@ class AppDrawer extends StatelessWidget {
             title: const Text('Dashboard'),
             onTap: () {
               Navigator.pop(context);
+            },
+          ),
+          ListTile(
+            leading: const Icon(Icons.analytics),
+            title: const Text('Analytics'),
+            onTap: () {
+              Navigator.pop(context);
+              Navigator.of(context).push(
+                MaterialPageRoute(
+                  builder: (context) => const AnalyticsScreen(),
+                ),
+              );
             },
           ),
           ListTile(

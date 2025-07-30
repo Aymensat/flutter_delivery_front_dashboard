@@ -1,34 +1,34 @@
 
 class User {
-  final String id;
-  final String username;
-  final String firstName;
-  final String name;
-  final String email;
+  final String? id;
+  final String? username;
+  final String? firstName;
+  final String? name;
+  final String? email;
   final String? image;
-  final bool verified;
-  final String phone;
-  final String role;
+  final bool? verified;
+  final String? phone;
+  final String? role;
   final String? vehicleType;
-  final List<String> vehicleDocuments;
-  final String status;
-  final bool isOnline;
+  final List<String>? vehicleDocuments;
+  final String? status;
+  final bool? isOnline;
   final DateTime? lastActive;
 
   User({
-    required this.id,
-    required this.username,
-    required this.firstName,
-    required this.name,
-    required this.email,
+    this.id,
+    this.username,
+    this.firstName,
+    this.name,
+    this.email,
     this.image,
-    required this.verified,
-    required this.phone,
-    required this.role,
+    this.verified,
+    this.phone,
+    this.role,
     this.vehicleType,
-    required this.vehicleDocuments,
-    required this.status,
-    required this.isOnline,
+    this.vehicleDocuments,
+    this.status,
+    this.isOnline,
     this.lastActive,
   });
 
@@ -44,7 +44,9 @@ class User {
       phone: json['phone'],
       role: json['role'],
       vehicleType: json['vehiculetype'],
-      vehicleDocuments: List<String>.from(json['vehicleDocuments']),
+      vehicleDocuments: json['vehicleDocuments'] != null
+          ? List<String>.from(json['vehicleDocuments'])
+          : null,
       status: json['status'],
       isOnline: json['isOnline'],
       lastActive: json['lastActive'] != null

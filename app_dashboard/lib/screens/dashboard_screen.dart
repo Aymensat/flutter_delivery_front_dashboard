@@ -27,9 +27,15 @@ class _DashboardScreenState extends State<DashboardScreen> {
   }
 
   Future<void> _loadData() async {
-    final user = await _apiService.getMe();
-    if (user != null) {
-      final stats = await _apiService.getDashboardStats(user.id);
+    // Fetch user and stats in parallel to improve load time
+    final userFuture = _apiService.getMe();
+    final statsFuture = _apiService.getDashboardStats(); // No longer depends on userId
+
+    // Await both futures
+    final user = await userFuture;
+    final stats = await statsFuture;
+
+    if (mounted) { // Check if the widget is still in the tree
       setState(() {
         _user = user;
         _stats = stats;
@@ -58,32 +64,40 @@ class _DashboardScreenState extends State<DashboardScreen> {
       drawer: const AppDrawer(),
       body: _user == null || _stats == null
           ? const Center(child: CircularProgressIndicator())
-          : Padding(
-              padding: const EdgeInsets.all(8.0),
-              child: GridView.count(
-                crossAxisCount: 2,
-                children: [
-                  SummaryCard(
-                    title: 'Total Users',
-                    value: _stats!.totalUsers.toString(),
-                    icon: Icons.people,
-                  ),
-                  SummaryCard(
-                    title: 'Total Orders',
-                    value: _stats!.totalOrders.toString(),
-                    icon: Icons.shopping_cart,
-                  ),
-                  SummaryCard(
-                    title: 'Total Revenue',
-                    value: '\${_stats!.totalRevenue.toStringAsFixed(2)}',
-                    icon: Icons.attach_money,
-                  ),
-                  SummaryCard(
-                    title: 'New Orders',
-                    value: _stats!.newOrders.toString(),
-                    icon: Icons.new_releases,
-                  ),
-                ],
+          : SingleChildScrollView(
+              child: Padding(
+                padding: const EdgeInsets.all(16.0),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Wrap(
+                      spacing: 16.0,
+                      runSpacing: 16.0,
+                      children: [
+                        SummaryCard(
+                          title: 'Total Users',
+                          value: _stats!.totalUsers.toString(),
+                          icon: Icons.people,
+                        ),
+                        SummaryCard(
+                          title: 'Total Orders',
+                          value: _stats!.totalOrders.toString(),
+                          icon: Icons.shopping_cart,
+                        ),
+                        SummaryCard(
+                          title: 'Total Revenue',
+                          value: '\$${_stats!.totalRevenue.toStringAsFixed(2)}',
+                          icon: Icons.attach_money,
+                        ),
+                        SummaryCard(
+                          title: 'New Orders',
+                          value: _stats!.newOrders.toString(),
+                          icon: Icons.new_releases,
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
               ),
             ),
     );
