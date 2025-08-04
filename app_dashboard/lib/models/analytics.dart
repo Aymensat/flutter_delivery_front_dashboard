@@ -5,6 +5,7 @@ class Analytics {
   final int totalRestaurants;
   final int totalDeliveries;
   final int totalFoods;
+  final List<ChartData> chartData;
 
   Analytics({
     required this.totalUsers,
@@ -13,6 +14,7 @@ class Analytics {
     required this.totalRestaurants,
     required this.totalDeliveries,
     required this.totalFoods,
+    required this.chartData,
   });
 
   factory Analytics.fromJson(Map<String, dynamic> json) {
@@ -23,6 +25,30 @@ class Analytics {
       totalRestaurants: json['totalStats']?['restaurants'] ?? 0,
       totalDeliveries: json['totalStats']?['deliveries'] ?? 0,
       totalFoods: json['totalStats']?['foods'] ?? 0,
+      chartData: (json['chartData'] as List?)
+              ?.map((item) => ChartData.fromJson(item))
+              .toList() ??
+          [],
+    );
+  }
+}
+
+class ChartData {
+  final String date;
+  final int orders;
+  final double revenue;
+
+  ChartData({
+    required this.date,
+    required this.orders,
+    required this.revenue,
+  });
+
+  factory ChartData.fromJson(Map<String, dynamic> json) {
+    return ChartData(
+      date: json['date'],
+      orders: json['orders'],
+      revenue: (json['revenue'] ?? 0).toDouble(),
     );
   }
 }

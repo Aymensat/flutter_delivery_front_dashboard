@@ -121,6 +121,11 @@ components:
         user: { $ref: "#/components/schemas/UserPublicProfile" }
         food: { $ref: "#/components/schemas/Food" }
         quantity: { type: integer, minimum: 1 }
+        excludedIngredients:
+          type: array
+          items:
+            type: string
+          description: A list of ingredients to exclude from the food item.
       required: [user, food, quantity]
 
     ChatConversation:
@@ -203,6 +208,171 @@ components:
         createdAt: { type: string, format: date-time }
         updatedAt: { type: string, format: date-time }
       required: [order, user, rating]
+
+    Order:
+      type: object
+      required:
+        - user
+        - restaurant
+        - items
+        - reference
+        - phone
+        - latitude
+        - longitude
+        - cookingTime
+      properties:
+        _id:
+          type: string
+          format: objectId
+          description: Unique identifier for the order.
+        user:
+          type: string
+          format: objectId
+          description: The ID of the user who placed the order.
+        restaurant:
+          type: string
+          format: objectId
+          description: The ID of the restaurant for the order.
+        restaurantName:
+          type: string
+          description: The name of the restaurant.
+        restaurantLatitude:
+          type: number
+          description: The latitude of the restaurant's location.
+        restaurantLongitude:
+          type: number
+          description: The longitude of the restaurant's location.
+        items:
+          type: array
+          items:
+            type: object
+            required:
+              - food
+              - quantity
+            properties:
+              food:
+                type: string
+                format: objectId
+                description: The ID of the food item.
+              quantity:
+                type: integer
+                minimum: 1
+                description: The quantity of the specified food item.
+              excludedIngredients:
+                type: array
+                items:
+                  type: string
+                description: A list of ingredients to exclude from this item.
+        totalPrice:
+          type: number
+          minimum: 0
+          description: The total calculated price of all items in the order.
+        subtotal:
+          type: number
+          minimum: 0
+          description: The subtotal price before additional fees.
+        deliveryFee:
+          type: number
+          minimum: 0
+          default: 3
+          description: The fee for delivering the order.
+        status:
+          type: string
+          enum: [pending, livring, completed, cancelled]
+          default: "pending"
+          description: The current status of the order.
+        paymentStatus:
+          type: string
+          enum: [pending, paid, failed]
+          default: "pending"
+          description: The financial status of the order.
+        serviceMethod:
+          type: string
+          enum: ["delivery"]
+          default: "delivery"
+          description: The method of service for the order.
+        paymentMethod:
+          type: string
+          enum: ["credit-card", "paypal"]
+          default: "credit-card"
+          description: The method used for payment.
+        reference:
+          type: number
+          description: A unique reference number for the order.
+        phone:
+          type: string
+          description: The contact phone number for the order delivery.
+        latitude:
+          type: number
+          description: The delivery destination's latitude.
+        longitude:
+          type: number
+          description: The delivery destination's longitude.
+        cookingTime:
+          type: number
+          description: The estimated time in minutes for the order to be cooked.
+        livreur:
+          type: string
+          format: objectId
+          description: The ID of the delivery driver assigned to the order.
+        createdAt:
+          type: string
+          format: date-time
+          description: The timestamp indicating when the order was created.
+        updatedAt:
+          type: string
+          format: date-time
+          description: The timestamp indicating the last time the order was updated.
+
+    Notification:
+      type: object
+      required:
+        - recipient
+        - type
+        - message
+      properties:
+        _id:
+          type: string
+          format: objectId
+          description: Unique identifier for the notification.
+        recipient:
+          type: string
+          format: objectId
+          description: The ID of the user who receives the notification.
+        sender:
+          type: string
+          format: objectId
+          description: The ID of the user who sent the notification.
+        type:
+          type: string
+          enum:
+            [
+              delivery_assigned,
+              order_status_changed,
+              system_message,
+              welcome,
+              order_delivered,
+            ]
+          description: The category or type of the notification.
+        message:
+          type: string
+          description: The textual content of the notification.
+        read:
+          type: boolean
+          default: false
+          description: A flag indicating whether the notification has been read.
+        data:
+          type: object
+          additionalProperties: true
+          description: A flexible field for any additional data related to the notification.
+        createdAt:
+          type: string
+          format: date-time
+          description: The timestamp indicating when the notification was created.
+        updatedAt:
+          type: string
+          format: date-time
+          description: The timestamp indicating the last time the notification was updated.
 
     Food:
       type: object
@@ -534,18 +704,45 @@ paths:
             schema:
               type: object
               properties:
-                food: { type: string }
+                foodId: { type: string }
                 quantity: { type: integer }
+                excludedIngredients:
+                  type: array
+                  items:
+                    type: string
       responses:
         { "201": { description: Created }, "400": { description: Bad Request } }
   /cart/{id}:
+    parameters:
+      [{ name: id, in: path, required: true, schema: { type: string } }]
+    put:
+      tags: [Cart]
+      security: [{ BearerAuth: [] }]
+      summary: Update cart item quantity or exclusions
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                quantity: { type: integer }
+                excludedIngredients:
+                  type: array
+                  items:
+                    type: string
+      responses: { "200": { description: OK } }
     delete:
       tags: [Cart]
       security: [{ BearerAuth: [] }]
       summary: Remove item by ID
-      parameters:
-        [{ name: id, in: path, required: true, schema: { type: string } }]
       responses: { "204": { description: Deleted } }
+  /cart/clear:
+    delete:
+      tags: [Cart]
+      security: [{ BearerAuth: [] }]
+      summary: Clear all items from the cart
+      responses: { "204": { description: "Cart cleared" } }
 
   # Chat
   /chat/history/{senderId}/{receiverId}:

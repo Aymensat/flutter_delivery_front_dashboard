@@ -19,9 +19,7 @@ Our goal is to build a complete and functional Flutter dashboard/admin app for a
 - Backend files are available under `lib/backend_preview` for reference if runtime issues occur.
 - If I have any questions, doubts, or confusion, I will let you know.
 
-# Current Issues (Delete once resolved)
-- **Analytics Screen (403 Forbidden):** The `/api/analytics` endpoint is returning a 403 Forbidden error. This indicates a backend authorization issue where the authenticated user lacks permissions to access analytics data.
-- **Users Screen (403 Forbidden):** The `/api/users` endpoint is returning a 403 Forbidden error. This also indicates a backend authorization issue where the authenticated user lacks permissions to access user data.
+
 
 # Next Steps
 The next logical step is to start implementing the new features and screens based on the updated `openapi-v4.yaml`. This includes creating screens for Analytics, Feedback, Route Optimization, and more.

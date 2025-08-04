@@ -1,4 +1,3 @@
-
 import 'package:app_dashboard/models/user.dart';
 
 class Delivery {
