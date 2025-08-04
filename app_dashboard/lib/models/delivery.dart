@@ -18,11 +18,11 @@ class Delivery {
 
   factory Delivery.fromJson(Map<String, dynamic> json) {
     return Delivery(
-      id: json['_id'],
+      id: json['_id'] ?? '',
       order: json['order'],
-      driver: User.fromJson(json['driver']),
-      client: User.fromJson(json['client']),
-      status: json['status'],
+      driver: User.fromJson(json['driver'] ?? {}),
+      client: User.fromJson(json['client'] ?? {}),
+      status: json['status'] ?? '',
     );
   }
 }

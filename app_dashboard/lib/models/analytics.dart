@@ -46,8 +46,8 @@ class ChartData {
 
   factory ChartData.fromJson(Map<String, dynamic> json) {
     return ChartData(
-      date: json['date'],
-      orders: json['orders'],
+      date: json['date'] ?? '',
+      orders: json['orders'] ?? 0,
       revenue: (json['revenue'] ?? 0).toDouble(),
     );
   }

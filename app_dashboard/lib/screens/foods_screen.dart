@@ -1,4 +1,3 @@
-
 import 'package:app_dashboard/api/api_service.dart';
 import 'package:app_dashboard/models/food.dart';
 import 'package:flutter/material.dart';
@@ -32,9 +31,7 @@ class _FoodsScreenState extends State<FoodsScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Foods'),
-      ),
+      appBar: AppBar(title: const Text('Foods')),
       body: _isLoading
           ? const Center(child: CircularProgressIndicator())
           : ListView.builder(
@@ -51,7 +48,7 @@ class _FoodsScreenState extends State<FoodsScreen> {
                         : null,
                   ),
                   title: Text(food.name),
-                  subtitle: Text(food.category),
+                  subtitle: Text(food.restaurant.name),
                   trailing: Text('\$${food.price.toStringAsFixed(2)}'),
                 );
               },

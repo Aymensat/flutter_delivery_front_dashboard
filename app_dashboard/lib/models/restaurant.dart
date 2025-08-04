@@ -1,4 +1,3 @@
-
 class Restaurant {
   final String id;
   final String name;
@@ -28,13 +27,13 @@ class Restaurant {
 
   factory Restaurant.fromJson(Map<String, dynamic> json) {
     return Restaurant(
-      id: json['_id'],
-      name: json['name'],
-      description: json['description'],
-      address: json['address'],
-      contact: json['contact'],
-      workingHours: json['workingHours'],
-      cuisine: json['cuisine'],
+      id: json['_id'] ?? '',
+      name: json['name'] ?? '',
+      description: json['description'] ?? '',
+      address: json['address'] ?? '',
+      contact: json['contact'] ?? '',
+      workingHours: json['workingHours'] ?? '',
+      cuisine: json['cuisine'] ?? '',
       latitude: (json['latitude'] ?? 0).toDouble(),
       longitude: (json['longitude'] ?? 0).toDouble(),
       rating: (json['rating'] ?? 0).toDouble(),

@@ -1,7 +1,10 @@
 import 'package:app_dashboard/auth/auth_service.dart';
 import 'package:app_dashboard/screens/analytics_screen.dart';
 import 'package:app_dashboard/screens/dashboard_screen.dart';
+import 'package:app_dashboard/screens/feedback_screen.dart';
 import 'package:app_dashboard/screens/login_screen.dart';
+import 'package:app_dashboard/screens/orders_screen.dart';
+import 'package:app_dashboard/screens/route_optimization_screen.dart';
 import 'package:flutter/material.dart';
 
 void main() {
@@ -42,6 +45,9 @@ class _MyAppState extends State<MyApp> {
       home: _isLoggedIn ? const DashboardScreen() : const LoginScreen(),
       routes: {
         '/analytics': (context) => const AnalyticsScreen(),
+        '/orders': (context) => const OrdersScreen(),
+        '/feedback': (context) => const FeedbackScreen(),
+        '/route-optimization': (context) => const RouteOptimizationScreen(),
       },
     );
   }

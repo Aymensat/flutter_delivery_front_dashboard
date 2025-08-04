@@ -99,10 +99,34 @@ class AppDrawer extends StatelessWidget {
             },
           ),
           ListTile(
+            leading: const Icon(Icons.receipt),
+            title: const Text('Orders'),
+            onTap: () {
+              Navigator.pop(context);
+              Navigator.of(context).pushNamed('/orders');
+            },
+          ),
+          ListTile(
             leading: const Icon(Icons.payment),
             title: const Text('Payments'),
             onTap: () {
               Navigator.pop(context);
+            },
+          ),
+          ListTile(
+            leading: const Icon(Icons.feedback),
+            title: const Text('Feedback'),
+            onTap: () {
+              Navigator.pop(context);
+              Navigator.of(context).pushNamed('/feedback');
+            },
+          ),
+          ListTile(
+            leading: const Icon(Icons.alt_route),
+            title: const Text('Route Optimization'),
+            onTap: () {
+              Navigator.pop(context);
+              Navigator.of(context).pushNamed('/route-optimization');
             },
           ),
           ListTile(

@@ -4,6 +4,7 @@ import 'package:app_dashboard/models/analytics.dart';
 import 'package:app_dashboard/models/dashboard_stats.dart';
 import 'package:app_dashboard/models/delivery.dart';
 import 'package:app_dashboard/models/food.dart';
+import 'package:app_dashboard/models/order.dart';
 import 'package:app_dashboard/models/restaurant.dart';
 import 'package:app_dashboard/models/user.dart';
 import 'package:flutter/foundation.dart';
@@ -158,8 +159,32 @@ class ApiService {
     );
 
     if (response.statusCode == 200) {
+      debugPrint('Foods response: ${response.body}');
       final List<dynamic> data = jsonDecode(response.body);
       return data.map((json) => Food.fromJson(json)).toList();
+    } else {
+      return null;
+    }
+  }
+
+  Future<List<Order>?> getOrders() async {
+    final token = await _authService.getToken();
+    if (token == null) {
+      return null;
+    }
+
+    final response = await http.get(
+      Uri.parse('$_baseUrl/orders'),
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': 'Bearer $token',
+      },
+    );
+
+    if (response.statusCode == 200) {
+      debugPrint('Orders response: ${response.body}');
+      final List<dynamic> data = jsonDecode(response.body);
+      return data.map((json) => Order.fromJson(json)).toList();
     } else {
       return null;
     }
